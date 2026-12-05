@@ -10,6 +10,14 @@ python3 - <<'PY'
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 web = Path("build/web")
+notices = [
+    "assets/kaykit/LICENSE.txt", "assets/kaykit/SOURCE.txt",
+    "assets/ual1_locomotion.source.txt", "assets/ual2_license.txt",
+    "assets/sword_mocap.source.md", "fx/audio/CC0-SOURCES.md",
+    "fx/audio/medieval/CREDITS.md", "fx/audio/boss/CREDITS.md",
+    "sword-shield-open-CREDITS.txt",
+]
+(web / "asset-credits.txt").write_text("\n\n".join(Path(path).read_text() for path in notices))
 with ZipFile("build/Lunaria-Web.zip", "w", ZIP_DEFLATED) as archive:
     for asset in sorted(web.iterdir()):
         if asset.is_file():
