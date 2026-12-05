@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#a8c9cc">
+<title>Lunaria</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#151b31;color:#fff8dd;font-family:system-ui,sans-serif}#canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+#launch{position:fixed;inset:0;z-index:2;display:grid;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;overflow:hidden;isolation:isolate;background:#151b31}
+#launch:before{content:"";position:absolute;inset:-50px;z-index:-1;background:linear-gradient(#101a3855,#0a1029cc),url(cover.jpg) center/cover;filter:blur(28px);opacity:.8}
+.cover-card{grid-row:2;position:relative;width:min(320px,72vw,calc(60svh * 1672 / 941));aspect-ratio:1672/941;overflow:visible;border-radius:16px;background:#164b5a url(cover.jpg) center/cover no-repeat;border:1px solid #f4d48640;box-shadow:0 28px 80px #031e3180,0 4px 16px #031e3140;transition:filter .18s,transform .18s}.cover-card:has(#play:not(:disabled)):hover,.cover-card:focus-within{filter:brightness(1.025);transform:scale(1.018)}.cover-card:has(#play:not(:disabled)):active{transform:scale(.99)}
+.panel{text-align:center;color:#fff8df;text-shadow:0 1px 5px #163c55;font-size:13px}
+#play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;color:#fff4d2;cursor:pointer;font:500 13px system-ui,sans-serif}#play:focus-visible{outline:2px solid #ffe4a4;outline-offset:-3px}#play:disabled{cursor:wait}[hidden]{display:none!important}.panel{pointer-events:none}@media(prefers-reduced-motion:reduce){.cover-card{transition:none}.cover-card:has(#play:not(:disabled)):hover,.cover-card:has(#play:not(:disabled)):active{transform:none}}
+#status{margin:0;font-size:13px}#status:empty{display:none}progress{display:block;width:170px;max-width:100%;height:5px;margin:0 auto 10px;accent-color:#a4eafa}#error{max-width:600px;white-space:pre-wrap;overflow-wrap:anywhere;color:#ffd2bd;margin:0;background:#151b31ed;border-radius:12px;padding:12px}#error:empty{display:none}
+.launch-info{grid-row:3;min-height:0;max-width:100%;overflow:auto;align-self:stretch;padding:14px 12px;display:flex;flex-direction:column;align-items:center;gap:14px}.controls{display:grid;grid-template-columns:max-content 1fr;gap:7px 12px;align-items:center;margin:0;color:#e4e8ef;font-size:13px}.controls dt{text-align:right}.controls dd{margin:0}kbd{display:inline-block;padding:2px 6px;border:1px solid #8294a4;border-radius:4px;color:#fff;font:600 12px system-ui}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Your browser needs WebGL 2 to play Lunaria.</canvas>
+<section id="launch" aria-label="Lunaria game cover"><div class="cover-card"><button id="play" aria-label="Play Lunaria" hidden disabled></button></div>
+<div class="launch-info"><div class="panel"><progress value="0" max="100" id="progress" aria-label="Loading game"></progress><p id="status" role="status">Downloading game files… 0%</p><p id="error" role="alert"></p></div>
+<dl class="controls"><dt><kbd>J</kbd></dt><dd>Tap to attack · tap again to combo</dd><dt><kbd>Tab</kbd></dt><dd>Lock onto the Boss · press again to unlock</dd><dt><kbd>Space</kbd></dt><dd>Dodge · while locked, evade sideways, then tap J at the violet ring</dd><dt><kbd>K</kbd></dt><dd>Guard · time the block, then tap J at the gold ring</dd><dt><kbd>Hold J</kbd></dt><dd>Charge Moon Arc · release to fire</dd></dl></div></section>
+<script src="$GODOT_URL"></script>
+<script>
+const config = $GODOT_CONFIG;
+const canvas=document.getElementById('canvas');
+const play=document.getElementById('play'),bar=document.getElementById('progress'),status=document.getElementById('status');
+config.canvas=canvas;
+let downloading=true;
+function report(percent,message){
+ bar.value=Math.max(bar.value,Math.floor(percent));
+ status.textContent=message+' · '+bar.value+'%';
+}
+config.onProgress=(current,total)=>{
+ if(downloading && total>0)report(55*Math.min(current/total,1),'Downloading game files');
+};
+if (typeof Engine === 'undefined') {
+ document.getElementById('progress').hidden=true;
+ status.textContent='Unable to load the game engine. Reload to retry.';
+} else {
+const engine = new Engine(config);
+const executable=config.executable;
+const pack=config.mainPack || `${executable}.pck`;
+let ready=false;
+// Download and initialize the runtime without starting the game clock or audio.
+const missing=Engine.getMissingFeatures({threads:false});
+if (missing.length) showError('Missing browser features: '+missing.join(', '));
+else {
+ window.lunariaPlaying=false;
+ window.lunariaProgress=report;
+ window.lunariaReady=()=>{
+  downloading=false;ready=true;report(100,'Play Lunaria');
+  play.disabled=false;play.hidden=false;
+ };
+ Promise.all([engine.init(executable),engine.preloadFile(pack,pack)]).then(()=>{
+  downloading=false;report(65,'Opening the arena');
+  return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ }).then(()=>{
+  return engine.start({args:['--main-pack',pack,...(config.args || [])]});
+ }).catch(showError);
+}
+play.addEventListener('click',()=>{
+ if(!ready)return;
+ window.lunariaPlaying=true;
+ document.getElementById('launch').remove();canvas.focus();
+});
+function showError(error){
+ downloading=false;ready=false;play.hidden=true;play.disabled=true;bar.hidden=true;
+ document.getElementById('error').textContent=String(error);status.textContent='Unable to load';
+}
+}
+</script>
+</body>
+</html>

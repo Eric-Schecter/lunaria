@@ -1,0 +1,3 @@
+KayKit Character Pack: Skeletons 1.0 by Kay Lousberg (CC0).
+Source: https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0
+Assets used: Skeleton_Warrior.glb and Skeleton_Axe.

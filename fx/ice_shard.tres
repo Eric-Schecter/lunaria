@@ -1,0 +1,13 @@
+[gd_resource type="SphereMesh" format=3]
+
+[ext_resource type="Shader" path="res://fx/moon_arc_spray.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="Ice"]
+shader = ExtResource("1")
+
+[resource]
+material = SubResource("Ice")
+radius = 0.063
+height = 0.39
+radial_segments = 6
+rings = 2

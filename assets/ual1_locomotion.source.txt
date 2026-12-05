@@ -1,0 +1,5 @@
+Universal Animation Library, Standard edition, by Quaternius.
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Author: https://quaternius.com/packs/universalanimationlibrary.html
+glTF mirror: https://github.com/J-Ponzo/gltf-universal-animation-library
+Selected clips: Walk_Loop, Jog_Fwd_Loop Sprint_Loop and Roll. Bone labels normalized for t35 retargeting.
