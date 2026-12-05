@@ -1,0 +1,131 @@
+
+	KayKit Character Pack : Skeletons (1.0)
+
+	Created/distributed by Kay Lousberg (www.kaylousberg.com)
+	Creation date: 02/02/2024 09:00
+
+			------------------------------
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	This content is free to use in personal, educational and commercial projects.
+
+	Support me by crediting Kay Lousberg, www.kaylousberg.com (this is not mandatory)
+
+			------------------------------
+
+	This characters here thanks to all the wonderful people who support KayKit on Patreon and those who buy our EXTRA or SOURCE packs on itch.io.
+
+	And a big, special thank you to my Super Supporters:
+
+	- Brian McBarron
+	- Silva
+	- Eric Allamby
+	- Joseph Preston
+	- Kyle Maynard
+	- Alexander Würfl
+	- Danielle
+
+
+
+			------------------------------
+
+
+	Patreon:  http://patreon.com/kaylousberg
+
+	Follow on Twitter for updates:
+	http://twitter.com/KayLousberg
+
+KayKit Character Pack: Skeletons 1.0 by Kay Lousberg (CC0).
+Source: https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0
+Assets used: Skeleton_Warrior.glb and Skeleton_Axe.
+
+
+Universal Animation Library, Standard edition, by Quaternius.
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Author: https://quaternius.com/packs/universalanimationlibrary.html
+glTF mirror: https://github.com/J-Ponzo/gltf-universal-animation-library
+Selected clips: Walk_Loop, Jog_Fwd_Loop Sprint_Loop and Roll. Bone labels normalized for t35 retargeting.
+
+
+Explore all the animations in the Animation Viewer!
+https://quaternius.com/animviewer.html
+
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+
+https://www.patreon.com/quaternius
+
+-------------------------------------------------------
+Join the Discord Server:
+https://discord.gg/vJqnRUYRfT
+
+
+# Swordplay motion capture
+
+Source: [CMU Graphics Lab Motion Capture Database](https://mocap.cs.cmu.edu/),
+subject 02, trial 07 (swordplay). CMU states that the dataset is free for all uses.
+
+- [Subject 02 skeleton (ASF)](https://mocap.cs.cmu.edu/subjects/02/02.asf)
+- [Trial 02_07 motion (AMC)](https://mocap.cs.cmu.edu/subjects/02/02_07.amc)
+
+The game uses source samples 1398 through 1543 (zero-based, end exclusive 1544),
+decimated from 120 Hz to 60 Hz and aligned to the starting facing direction.
+To regenerate, use Blender's bundled Python:
+
+```sh
+blender -b -P tools/convert_sword_mocap.py -- 02.asf 02_07.amc assets/sword_mocap.json 1398 1544
+```
+
+
+# Combat Foley sources
+
+These recordings use CC0 1.0.
+
+- `shield_block.wav` layers `impactPlate_heavy_000.ogg` with `impactMetal_heavy_000.ogg`. `player_hit.wav` layers `impactPunch_medium_001.ogg` with `impactMetal_medium_000.ogg`. [Kenney Impact Sounds](https://kenney.nl/assets/impact-sounds)
+- `metal_light.wav`, `metal_cut.wav`, and `metal_finisher.wav` pair Kenney’s `impactMetal_heavy_000.ogg`, `impactMetal_medium_000.ogg`, and `impactMetal_heavy_001.ogg` with Fantozzi’s `StoneL1–3`. The layers are filtered, mixed and faded. [Kenney Impact Sounds](https://kenney.nl/assets/impact-sounds) · [Fantozzi’s Footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone)
+- `roll_cloth.wav` uses `step_cloth2.ogg` by HaelDB, amplified and filtered. [Footsteps Leather, Cloth, Armor](https://opengameart.org/node/6197)
+- `roll_land.wav` uses `Fantozzi-StoneL2.ogg` by Fantozzi, low-pass filtered. [Fantozzi’s Footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone)
+
+- Running boots: HaelDB, Footsteps Leather, Cloth, Armor, leather takes 1 and 2 (CC0 option). https://opengameart.org/node/6197
+
+- Player sword swings: [Swishes Sound Pack by artisticdude](https://opengameart.org/content/swishes-sound-pack), CC0. Takes 3, 8 and 10, onset-trimmed, filtered and gain-adjusted.
+
+
+# Medieval combat audio preview
+
+- Sword and axe whooshes: [Swishes Sound Pack, created for Summoning Wars](https://opengameart.org/content/swishes-sound-pack), CC0 1.0. Source takes 1, 5, 6, and 7, converted to mono, high-pass filtered, and gain adjusted.
+- First two hits: Still North Media, [Axe Norse Sword Blade on Blade](https://github.com/PanderMusubi/sound-effects-library-weapons), CC0 1.0. Two cuts from the recording, filtered, level adjusted, and faded.
+- Final hit and shield block: Sound effects by [vinish.dev](https://vinish.dev/free-sound-effects/melee-and-blocks), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sword on Armour and Metal Shield Block were converted to mono, trimmed, filtered, level adjusted, and faded.
+- Wet contact layer: Independent.nu, [8 wet squish, slurp impacts](https://opengameart.org/content/8-wet-squish-slurp-impacts), CC0 1.0. Take `impactsplat07.mp3.flac` trimmed to the initial impact, converted to mono, filtered, and faded.
+- Ready-made comparison, second strike: velcronator, [Sword Impact](https://freesound.org/people/velcronator/sounds/733887/), CC0 1.0. Public high-quality preview, trimmed, faded, and gain adjusted.
+- Ready-made comparison, finisher: CogFireStudios, [Hit Impact Sword 3](https://freesound.org/people/CogFireStudios/sounds/547042/), CC0 1.0. Public high-quality preview, trimmed, faded, and gain adjusted.
+- Dry shield block: [Vinish.Dev, Melee — Wooden Shield Block](https://vinish.dev/free-sound-effects/melee-and-blocks), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to mono, shortened, high-pass filtered, faded and gain adjusted.
+- Retro sword contact and critical accent: derived from the CC0 `hit_1.wav` and `ready_second.wav` sources credited above, with original synthesized metallic overtones.
+- Blade contact: a short mix of the credited CogFireStudios sword impact, Independent.nu wet contact, and the Kenney / Fantozzi metal-cut layer credited in ../CC0-SOURCES.md. EQ, envelopes and peak limiting applied.
+
+
+# Boss skill release audio
+
+- Spin axe: [Whoosh 03 by velcronator](https://freesound.org/people/velcronator/sounds/733890/), CC0 1.0. Public high-quality preview, pitched down, trimmed, filtered, and gain adjusted.
+- Grave fire: [fire_explosion.wav by ReadeOnly](https://freesound.org/people/ReadeOnly/sounds/186932/), CC0 1.0. Public high-quality preview, trimmed to the ignition, filtered, faded, and gain adjusted.
+- Grave fire wind-up: [Ululu — dark mage casting a spell by faragilus](https://freesound.org/people/faragilus/sounds/688048/), CC0 1.0. Public high-quality preview, trimmed, high-pass filtered, gain adjusted and faded.
+- `intro_roar.wav`: [Big scary troll sounds](https://opengameart.org/content/big-scary-troll-sounds) by Darsycho, CC0. The second take from `troll-roars.ogg` was trimmed, pitched down, equalized, and faded.
+- 星步冲刺 (`../star_dash.wav`) uses the same CC0 Whoosh 03 recording, trimmed to the attack, pitched up, and filtered.
+
+- Axe body contact: [Vinish.Dev, Melee and Blocks — Sword Hit Body](https://vinish.dev/free-sound-effects/melee-and-blocks), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Trimmed, filtered, faded and gain adjusted.
+- Jump chop landing: [Concrete Breaks Several Denoised by loganzsound](https://freesound.org/people/loganzsound/sounds/843339/), CC0 1.0. Two recorded concrete drops, trimmed, layered, pitch and gain adjusted.
+
+
+Mus 152, Ulysses Gonzalez, Sword Hitting Wooden Shield_mixdown.wav
+Ulysses Gonzalez (Goten151), https://freesound.org/people/Goten151/sounds/539725/
+Creative Commons Attribution 3.0: https://creativecommons.org/licenses/by/3.0/
+Excerpt of the public preview; trimmed, low-pass filtered, gain adjusted and faded. Used in sword-shield-open.wav and the first half of medieval-shield-comparison.mp4.
